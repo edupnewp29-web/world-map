@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>立體互動世界地圖</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <canvas id="gl" aria-label="立體世界地圖"></canvas>
 <canvas id="labels" aria-hidden="true"></canvas>
 <header id="top">
   <button type="button" class="grip" data-p="top" title="拖曳移動位置（雙擊回到原位）" aria-label="移動位置，可用方向鍵，雙擊回到原位"></button>
-  <div class="brand"><b>世界地圖</b><span>WORLD MAP</span></div>
+  <div class="brand"><b>世界地圖</b><span>WORLD MAP</span><small id="ver" title="版次與更新日期">第 3 版<br>2026-12-25</small></div>
   <div class="search"><input id="q" type="search" placeholder="搜尋國家或城市" autocomplete="off" aria-label="搜尋國家或城市"><ul id="hits" hidden></ul></div>
   <div class="seg" role="group" aria-label="地圖模式"><button id="mFlat" type="button" aria-pressed="true">平面地圖</button><button id="mBall" type="button" aria-pressed="false">地球儀</button></div>
   <select id="peak" aria-label="山景視角"></select>
@@ -53,7 +53,7 @@
 <script src="data/mines.js" defer></script>
 <script src="data/vector.js" defer></script>
 <script src="data/peaks.js" defer></script>
-<script src="js/panel.js" defer></script>
-<script src="js/app.js" defer></script>
+<script src="js/panel.js?v=3" defer></script>
+<script src="js/app.js?v=3" defer></script>
 </body>
 </html>

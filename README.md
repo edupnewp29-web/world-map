@@ -20,6 +20,7 @@
 
 ## 版次
 
+- 第 5 版（2026-12-25）：加快開啟速度，先顯示小地圖，細節、圖層與地點數值用到才下載
 - 第 4 版（2026-12-25）：修正手機上整個網頁被放大、按鈕跑出畫面；加入全螢幕按鈕，iPhone 可加入主畫面全螢幕使用
 - 第 3 版（2026-12-25）：頁面左上角標示版次與更新日期
 - 第 2 版（2026-12-25）：加入指北針與經緯度，手機版預設收合圖層面板
@@ -29,7 +30,8 @@
 
 ## 檔案
 - `index.html`、`style.css`、`js/`：頁面與程式
-- `data/`：地圖貼圖與各國資料（執行必需）
+- `data/`：地圖貼圖與各國資料（執行必需）。開啟時只讀 `start.js`；`mid.js`（手機）或 `full.js`（電腦）與 `vector.js` 在背景載入；其餘圖層、`spot/`（地點數值）、`detail/`、`sat/` 用到才載入
+- `data/map.js`：重建用的中間檔，網頁不使用，未上傳到 GitHub
 - `lib/`：three.js 繪圖程式庫（執行必需）
 - `tools/`：資料產生程式與中文對照表
 - `raw/`：下載的原始資料，只有重建時才需要，可刪除（未上傳到 GitHub）
@@ -52,6 +54,7 @@
     python -X utf8 tools/13_fetch_sat.py
     python -X utf8 tools/14_build_extra.py
     python -X utf8 tools/15_build_sat.py
+    python -X utf8 tools/16_build_fast.py
 
 中文河名在 `tools/zh_rivers.txt`，山峰與山脈在 `tools/peaks.txt`、`tools/ranges.txt`，修改後重跑對應程式即可。
 

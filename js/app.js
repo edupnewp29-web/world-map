@@ -289,7 +289,7 @@ for (const g of [...document.querySelectorAll('.grip'), document.querySelector('
   g.onkeydown = v => { const k = {ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1]}[v.key]; if (!k) return; v.preventDefault(); v.stopPropagation(); const q = e.getBoundingClientRect(); putAt(id, q.left + k[0] * 20, q.top + k[1] * 20); store('pos', POS); relay(); }; }
 // 字體大小：地圖文字與面板文字分開調整
 for (const [id, k] of [['fm', 'm'], ['fp', 'p']]) { const e = $(id), set = () => { FS[k] = +e.value; $(id + 'v').value = FS[k] + '%'; if (k === 'p') document.documentElement.style.setProperty('--fs', FS.p / 100), document.body.classList.toggle('big', FS.p > 100); dirty = true; }; e.value = FS[k]; set(); e.oninput = () => { set(); store('fs', FS); if (k === 'p') relay(); }; e.ondblclick = () => { e.value = 100; e.oninput(); }; }
-const size = () => { vw = innerWidth; vh = innerHeight; const open = !panel.hidden, wide = vw > 760; side = open && wide ? 420 : 0; lft = 0; document.body.classList.toggle('open', open); const low = open && !wide ? vh * .56 : 0;
+const size = () => { vw = gl.clientWidth || innerWidth; vh = gl.clientHeight || innerHeight; const open = !panel.hidden, wide = vw > 760; side = open && wide ? 420 : 0; lft = 0; document.body.classList.toggle('open', open); const low = open && !wide ? vh * .56 : 0;
   const r = Math.min(devicePixelRatio, 2); R.setPixelRatio(r); R.setSize(vw, vh, false); cam.aspect = vw / vh; lowP = low; placeUI(); const tr = $('top').getBoundingClientRect(); topP = wide && tr.top < 60 ? tr.bottom : 0; topL = tr.top < 60 ? tr.bottom : 0; document.documentElement.style.setProperty('--gt', (tr.top < 60 && (!wide || tr.right > vw - side - 130 * FS.p / 100) ? tr.bottom + 8 : 10) + 'px'); lab.width = vw * r; lab.height = vh * r; ctx.setTransform(r, 0, 0, r, 0, 0); dirty = true; };
 addEventListener('resize', () => { const h = atHome(); size(); if (h) { goHome(); lastS = snap(); } });
 
@@ -476,6 +476,16 @@ const same = (a, b) => { for (const i in a.g) { let q = Math.abs(a.g[i] - b.g[i]
 const hist = []; let lastS = snap(), tick = lastS; const busy = () => P.size || hold;
 const goBack = () => { if (busy()) return; const s = same(snap(), lastS) ? hist.pop() : lastS; if (!s) return; if (G.m !== s.g.m) mode(s.g.m); if (dk !== s.k) setDen(s.k || dk); if (key !== s.th) { th.value = s.th; th.onchange(); } if (!s.p) { if (!panel.hidden) closePanel(); } else if (s.p.x != null) select(s.p.id, {x: s.p.x, z: s.p.z}, true); ring = s.r; $('peak').value = ''; move({...s.g}); lastS = tick = snap(); $('back').disabled = !hist.length; };
 setInterval(() => { if (busy()) return; const c = snap(); if (same(c, tick) && !same(c, lastS)) { hist.push(lastS); if (hist.length > 60) hist.shift(); lastS = c; } tick = c; $('back').disabled = !hist.length && same(c, lastS); }, 250);
+// 手機：擋掉整頁縮放（按鈕會跑出畫面），地圖本身的雙指縮放不受影響
+for (const t of ['gesturestart', 'gesturechange']) document.addEventListener(t, e => e.preventDefault(), {passive: false});
+document.addEventListener('touchmove', e => { if (e.touches.length > 1 && e.cancelable) e.preventDefault(); }, {passive: false});
+// 全螢幕：不支援的瀏覽器（iPhone）改為說明如何加入主畫面
+{ const b = $('full'), de = document.documentElement, on = () => document.fullscreenElement || document.webkitFullscreenElement, rq = de.requestFullscreen || de.webkitRequestFullscreen, ok = rq && (document.fullscreenEnabled || document.webkitFullscreenEnabled), help = () => $('fsd').showModal();
+  if (navigator.standalone || matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches && !on()) $('fsg').hidden = true;
+  b.onclick = async () => { if (!ok) return help(); try { await (on() ? (document.exitFullscreen || document.webkitExitFullscreen).call(document) : rq.call(de)); } catch { help(); } };
+  const chg = () => { const f = !!on(), s = f ? '離開全螢幕' : '全螢幕'; b.setAttribute('aria-pressed', f); b.title = s; b.setAttribute('aria-label', s); b.querySelector('span').textContent = f ? '離開' : s; };
+  document.addEventListener('fullscreenchange', chg); document.addEventListener('webkitfullscreenchange', chg);
+  if (location.protocol.startsWith('http')) { const l = document.createElement('link'); l.rel = 'manifest'; l.href = 'manifest.webmanifest'; document.head.append(l); } }
 $('back').onclick = goBack; addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'z' && !e.target.closest?.('input[type=search]')) { e.preventDefault(); if (mz && mp.length) { mp.pop(); mshow(); } else goBack(); } });
 window.APP = {hist, SC, MINE, mineAt, labels, pathKm, areaKm, setMz, get mp() { return mp; }, set mp(v) { mp = v; mshow(); }, riverAt, peakAt, idVec, get reg() { return reg; }, HC, mode, setDen, denAt, V, G, U, fly, hit, idAt, toXZ, toLL, proj, oceanOf, seaOf, frame: () => { step(1); place(); R.render(scene, cam); labels(); }};
 place(); R.render(scene, cam); labels(); $('load').classList.add('off'); last = performance.now(); requestAnimationFrame(frame); say(tips(), 14000);

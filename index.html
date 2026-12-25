@@ -2,20 +2,28 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="世界地圖">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0b2f5e">
+<link rel="icon" href="icon-180.png">
+<link rel="apple-touch-icon" href="icon-180.png">
 <title>立體互動世界地圖</title>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <canvas id="gl" aria-label="立體世界地圖"></canvas>
 <canvas id="labels" aria-hidden="true"></canvas>
 <header id="top">
   <button type="button" class="grip" data-p="top" title="拖曳移動位置（雙擊回到原位）" aria-label="移動位置，可用方向鍵，雙擊回到原位"></button>
-  <div class="brand"><b>世界地圖</b><span>WORLD MAP</span><small id="ver" title="版次與更新日期">第 3 版<br>2026-12-25</small></div>
+  <div class="brand"><b>世界地圖</b><span>WORLD MAP</span><small id="ver" title="版次與更新日期">第 4 版<br>2026-12-25</small></div>
   <div class="search"><input id="q" type="search" placeholder="搜尋國家或城市" autocomplete="off" aria-label="搜尋國家或城市"><ul id="hits" hidden></ul></div>
   <div class="seg" role="group" aria-label="地圖模式"><button id="mFlat" type="button" aria-pressed="true">平面地圖</button><button id="mBall" type="button" aria-pressed="false">地球儀</button></div>
   <select id="peak" aria-label="山景視角"></select>
   <div class="seg" id="mz" role="group" aria-label="量測"><button type="button" data-z="len" aria-pressed="false">量距離</button><button type="button" data-z="area" aria-pressed="false">量面積</button></div>
+  <div class="seg" id="fsg"><button type="button" id="full" title="全螢幕" aria-label="全螢幕" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span>全螢幕</span></button></div>
 </header>
 <section id="ctl">
   <div class="hd"><button type="button" class="grip" data-p="ctl" title="拖曳移動位置（雙擊回到原位）" aria-label="移動位置，可用方向鍵，雙擊回到原位"></button><label for="den">分布圖層</label><button id="fold" type="button" aria-expanded="true" aria-controls="ctl">收合</button></div>
@@ -41,6 +49,7 @@
 <div id="tip" hidden></div>
 <aside id="panel" hidden aria-live="polite"></aside>
 <p id="hint"></p>
+<dialog id="fsd" aria-labelledby="fsh"><h2 id="fsh">加入主畫面，就能全螢幕</h2><p>這個瀏覽器不讓網頁直接切換全螢幕。iPhone 請這樣做：</p><ol><li>用 Safari 開啟這個網頁，按「分享」圖示（方框加向上箭頭）</li><li>往下找，選「加入主畫面」，再按「加入」</li><li>從主畫面的「世界地圖」圖示打開</li></ol><form method="dialog"><button>知道了</button></form></dialog>
 <div id="load"><b>世界地圖</b><span>正在載入地形…</span></div>
 <script src="lib/three.min.js" defer></script>
 <script src="data/map.js" defer></script>
@@ -53,7 +62,7 @@
 <script src="data/mines.js" defer></script>
 <script src="data/vector.js" defer></script>
 <script src="data/peaks.js" defer></script>
-<script src="js/panel.js?v=3" defer></script>
-<script src="js/app.js?v=3" defer></script>
+<script src="js/panel.js?v=4" defer></script>
+<script src="js/app.js?v=4" defer></script>
 </body>
 </html>

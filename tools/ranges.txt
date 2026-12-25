@@ -1,0 +1,51 @@
+喜馬拉雅山脈|Himalayas|82|29.6|9
+喀喇崑崙山脈|Karakoram|77|35.4|4
+崑崙山脈|Kunlun Mountains|86|36.3|8
+天山山脈|Tian Shan|82.5|42.6|8
+阿爾泰山脈|Altai Mountains|89.5|48|6
+興都庫什山脈|Hindu Kush|69.8|35.6|5
+帕米爾高原|Pamir Mountains|73.5|38.2|4
+青藏高原|Tibetan Plateau|88|32.6|9
+祁連山脈|Qilian Mountains|99|38.4|4
+橫斷山脈|Hengduan Mountains|99.3|28.9|4
+秦嶺|Qinling|108.5|33.7|3
+大興安嶺|Greater Khingan|121|48.5|5
+臺灣中央山脈|Central Mountain Range|121.15|23.75|1
+日本阿爾卑斯|Japanese Alps|137.9|36.1|1.5
+西高止山脈|Western Ghats|75.3|14.5|4
+德干高原|Deccan Plateau|77.5|18|5
+札格羅斯山脈|Zagros Mountains|49.5|32.6|6
+厄爾布爾士山脈|Alborz|52|36.3|3
+高加索山脈|Caucasus Mountains|44|42.7|5
+托魯斯山脈|Taurus Mountains|33.5|37|4
+烏拉山脈|Ural Mountains|59.5|60|8
+上揚斯克山脈|Verkhoyansk Range|129|66|6
+切爾斯基山脈|Chersky Range|143|66|6
+阿爾卑斯山脈|Alps|9.5|46.5|5
+庇里牛斯山脈|Pyrenees|0.5|42.7|3
+亞平寧山脈|Apennines|13.4|42.7|3
+喀爾巴阡山脈|Carpathian Mountains|24.8|47.7|4
+斯堪地那維亞山脈|Scandinavian Mountains|13.5|64.5|6
+阿特拉斯山脈|Atlas Mountains|-4|32.5|5
+衣索比亞高原|Ethiopian Highlands|38.5|9.5|5
+東非大裂谷|East African Rift|36.2|0.8|4
+龍山山脈|Drakensberg|29.3|-28.8|3
+霍加爾山脈|Hoggar Mountains|6|23.4|3
+提貝斯提高原|Tibesti Mountains|17.5|20.8|3
+洛磯山脈|Rocky Mountains|-113.5|46.5|9
+阿拉斯加山脈|Alaska Range|-149.5|63.3|4
+布魯克斯山脈|Brooks Range|-152|68|5
+海岸山脈|Coast Mountains|-127|53.5|5
+喀斯開山脈|Cascade Range|-121.6|44.6|4
+內華達山脈|Sierra Nevada|-119.3|37.8|3
+阿帕拉契山脈|Appalachian Mountains|-80.5|37.8|6
+西馬德雷山脈|Sierra Madre Occidental|-106.5|26|5
+東馬德雷山脈|Sierra Madre Oriental|-99.9|23.5|4
+安地斯山脈|Andes|-70|-29|9
+安地斯山脈|Andes|-76.2|-11.5|6
+蓋亞那高地|Guiana Highlands|-62.5|5|4
+巴西高原|Brazilian Highlands|-46|-17|6
+大分水嶺|Great Dividing Range|149.5|-30.5|7
+南阿爾卑斯山脈|Southern Alps|170.8|-43.3|2
+毛克山脈|Maoke Mountains|138.5|-4.2|3
+橫貫南極山脈|Transantarctic Mountains|160|-78|6

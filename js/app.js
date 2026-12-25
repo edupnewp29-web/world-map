@@ -83,7 +83,7 @@ for (let j = 0, k = 0; j <= GZ; j++) for (let i = 0; i <= GX; i++, k++) { const 
 for (let j = 0; j <= GZ; j++) { const a = j * (GX + 1), b = a + GX; aH[a] = aH[b] = (aH[a] + aH[b]) / 2; aL[a] = aL[b] = (aL[a] + aL[b]) / 2; }
 const ix = new Uint32Array(GX * GZ * 6); for (let j = 0, k = 0; j < GZ; j++) for (let i = 0; i < GX; i++) { const a = j * (GX + 1) + i, b = a + GX + 1; ix.set([a, b, a + 1, b, b + 1, a + 1], k); k += 6; }
 const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.BufferAttribute(pos, 3)); geo.setAttribute('aH', new T.BufferAttribute(aH, 1)); geo.setAttribute('aL', new T.BufferAttribute(aL, 1)); geo.setAttribute('aS', new T.BufferAttribute(aS, 2)); geo.setAttribute('aI', new T.BufferAttribute(aI, 1)); geo.setIndex(new T.BufferAttribute(ix, 1));
-const U = {civ: {value: 0}, ct: {value: kopt}, cls: {value: 0}, kh: {value: 0}, pal: {value: pals(KG)}, low: {value: hex('#e6e6e0')}, nite: {value: 0}, lnk: {value: 1}, sat: {value: 0}, bd: {value: 1}, den: {value: dent}, dsz: {value: new T.Vector2(DW, DH)}, don: {value: 0}, dch: {value: new T.Vector3()}, dlv: {value: new Float32Array(6)}, dco: {value: [0, 1, 2, 3, 4, 5].map(() => new T.Vector3())}, cut: {value: new T.Vector4(9, 9, -9, -9)}, br: {value: 0}, map: {value: map}, idt: {value: idt}, lut: {value: lut}, ex: {value: 1.6}, sel: {value: -1}, hov: {value: -1}, lift: {value: 0}, th: {value: 0}, sz: {value: new T.Vector2(IW, IH)}, dim: {value: new T.Vector2(WX, DZ)}, gm: {value: 0}, cc: {value: new T.Vector3()}, org: {value: new T.Vector2()}};
+const U = {civ: {value: 0}, ct: {value: kopt}, cls: {value: 0}, kh: {value: 0}, pal: {value: pals(KG)}, low: {value: hex('#e6e6e0')}, nite: {value: 0}, lnk: {value: 1}, sat: {value: 0}, bd: {value: 1}, gr: {value: 0}, den: {value: dent}, dsz: {value: new T.Vector2(DW, DH)}, don: {value: 0}, dch: {value: new T.Vector3()}, dlv: {value: new Float32Array(6)}, dco: {value: [0, 1, 2, 3, 4, 5].map(() => new T.Vector3())}, cut: {value: new T.Vector4(9, 9, -9, -9)}, br: {value: 0}, map: {value: map}, idt: {value: idt}, lut: {value: lut}, ex: {value: 1.6}, sel: {value: -1}, hov: {value: -1}, lift: {value: 0}, th: {value: 0}, sz: {value: new T.Vector2(IW, IH)}, dim: {value: new T.Vector2(WX, DZ)}, gm: {value: 0}, cc: {value: new T.Vector3()}, org: {value: new T.Vector2()}};
 // 球面座標：以目前注視點為頂端，平面與球面可連續變形
 const GLSL = `uniform float gm; uniform vec3 cc; uniform vec2 org;
  vec3 sph(float lo,float la){ float d=lo-cc.x; return vec3(cos(la)*sin(d), cc.y*sin(la)+cc.z*cos(la)*cos(d), -(cc.z*sin(la)-cc.y*cos(la)*cos(d))); }
@@ -93,7 +93,7 @@ const mat = new T.ShaderMaterial({uniforms: U, side: T.DoubleSide, vertexShader:
  attribute float aH,aL,aI; attribute vec2 aS; uniform float ex,sel,lift; uniform vec2 dim; varying vec2 vU; varying vec3 vN,vG,vP; ${GLSL}
  void main(){ vU=position.xz/dim+.5; vec3 p=position; p.y=aH*ex+aL*${BASE}+(abs(aI-sel)<.5?lift:0.); vN=vec3(-aS.x*ex,1.,-aS.y*ex); float my=${M.yn.toFixed(7)}-vU.y*${(M.yn - M.ys).toFixed(7)}; vG=sph(vU.x*6.2831853+${(M.lon0 * RAD).toFixed(7)},2.5*(atan(exp(.8*my))-.78539816)); if(gm>0.) p=mix(p,ball(vG,p.y),gm); vP=p; gl_Position=projectionMatrix*viewMatrix*vec4(p,1.); }`,
  fragmentShader: `
- precision highp float; uniform sampler2D map,idt,lut,den,ct; uniform vec3 pal[17],low; uniform float nite,lnk,sat,bd,cls,kh,civ,don,dlv[6]; uniform vec2 dsz; uniform vec3 dch,dco[6]; uniform float sel,hov,th; uniform vec2 sz; uniform float gm,br; uniform vec4 cut; varying vec2 vU; varying vec3 vN,vG,vP;
+ precision highp float; uniform sampler2D map,idt,lut,den,ct; uniform vec3 pal[17],low; uniform float nite,lnk,sat,bd,gr,cls,kh,civ,don,dlv[6]; uniform vec2 dsz; uniform vec3 dch,dco[6]; uniform float sel,hov,th; uniform vec2 sz; uniform float gm,br; uniform vec4 cut; varying vec2 vU; varying vec3 vN,vG,vP;
 #ifdef PATCH
  uniform sampler2D ht,cv,sv; uniform vec4 box;
  vec3 seac(float d){ vec3 c=vec3(150.,222.,240.); c=mix(c,vec3(118.,205.,235.),clamp(d/120.,0.,1.)); c=mix(c,vec3(92.,186.,228.),clamp((d-120.)/80.,0.,1.)); c=mix(c,vec3(52.,150.,212.),clamp((d-200.)/1300.,0.,1.)); c=mix(c,vec3(28.,118.,190.),clamp((d-1500.)/2000.,0.,1.)); c=mix(c,vec3(16.,90.,164.),clamp((d-3500.)/2000.,0.,1.)); return mix(c,vec3(8.,50.,112.),clamp((d-5500.)/3500.,0.,1.))/255.; }
@@ -168,6 +168,8 @@ const mat = new T.ShaderMaterial({uniforms: U, side: T.DoubleSide, vertexShader:
   c=mix(c,vec3(1.,.97,.75),smoothstep(.25,1.,4.*ms*(1.-ms))*.95);
 #endif
  ${LIMB}
+  // 經緯線：依底色深淺選用深色或白色，赤道加粗
+  if(gr>0.){ float my=${M.yn.toFixed(7)}-vU.y*${(M.yn - M.ys).toFixed(7)}, gl=143.2394488*(atan(exp(.8*my))-.78539816); vec2 g=vec2(vU.x*360.+${M.lon0.toFixed(5)},gl)/gr, fg=max(fwidth(g),vec2(1e-6)), e=abs(fract(g+.5)-.5)/fg; float s=1.-smoothstep(.35,1.15,min(e.x,abs(gl)<gr*.5?e.y*.55:e.y)); float L=dot(c,vec3(.3,.59,.11)); c=mix(c,mix(vec3(1.),vec3(.04,.12,.28),smoothstep(.42,.55,L)),s*.5); }
   gl_FragColor=vec4(c,1.); }`});
 // 向量資料：國界（kind 0/1，可描邊者 +10；2 為只描邊線段）、湖泊 3/4、河流 20+級別
 const VC = window.VEC, QX = WX / VC.q, VI = (() => { const b = atob(VC.d), u = new Uint8Array(b.length); for (let i = 0; i < u.length; i++) u[i] = b.charCodeAt(i); const D = new Int16Array(u.buffer); let o = 0;
@@ -252,9 +254,9 @@ slab(WX + .02, DZ + .02, -.36, .2, '#0a3a72'); slab(WX + .26, DZ + .26, -.42, .3
 
 // 鏡頭：目標點、距離、傾角、方位
 // 名稱顯示開關（記住上次的選擇）
-const NM = {land: 1, city: 1, riv: 1, mt: 1, sea: 1}; try { Object.assign(NM, JSON.parse(localStorage.getItem('names') || '{}')); } catch {} U.bd.value = NM.land;
-for (const b of document.querySelectorAll('#names button')) { const k = b.dataset.n; b.setAttribute('aria-pressed', !!NM[k]); b.onclick = () => { NM[k] = +!NM[k]; U.bd.value = NM.land; b.setAttribute('aria-pressed', !!NM[k]); try { localStorage.setItem('names', JSON.stringify(NM)); } catch {} dirty = true; }; }
-const cam = new T.PerspectiveCamera(38, 1, .02, 200), V = {x: 0, z: 0, d: 20, t: .62, a: 0, m: 0, b: 0, e: .36}, G = {...V}; let dirty = true, anim = false, vw = 0, vh = 0, side = 0, lft = 0, lowP = 0, topP = 0; // topP：工具列占用高度，地球儀往下讓開
+const NM = {land: 1, city: 1, riv: 1, mt: 1, sea: 1, comp: 1, grid: 1}; try { Object.assign(NM, JSON.parse(localStorage.getItem('names') || '{}')); } catch {} U.bd.value = NM.land; const aids = () => { $('comp').hidden = !NM.comp; $('ll').hidden = !NM.grid; }; aids();
+for (const b of document.querySelectorAll('#names button,#aids button')) { const k = b.dataset.n; b.setAttribute('aria-pressed', !!NM[k]); b.onclick = () => { NM[k] = +!NM[k]; U.bd.value = NM.land; aids(); b.setAttribute('aria-pressed', !!NM[k]); try { localStorage.setItem('names', JSON.stringify(NM)); } catch {} dirty = true; }; }
+const cam = new T.PerspectiveCamera(38, 1, .02, 200), V = {x: 0, z: 0, d: 20, t: .62, a: 0, m: 0, b: 0, e: .36}, G = {...V}; let dirty = true, anim = false, vw = 0, vh = 0, side = 0, lft = 0, lowP = 0, topP = 0, topL = 0; // topP：工具列占用高度，地球儀往下讓開
 // 全圖視角：電腦上讓地圖左右填滿畫面，上下以北緯 78° 到南緯 56° 為主（南極可往下移動）
 const NZ = 6.45, SZ = 3.6; // 平面預設範圍：約北緯 84 度到南緯 57 度
 const TF = Math.tan(19 * RAD), wideV = () => vw > 760, span = t => { const g = TF * (1 - 2 * topP / vh), c = Math.cos(t), q = Math.sin(t); return [g / (c - g * q), TF / (c + TF * q)]; };
@@ -262,6 +264,7 @@ const homeZ = (d, t) => { if (!wideV()) return .1; const [u, n] = span(t), up = 
 const homeD = (t = G.t) => { const a = (vw - side - lft) / vh, f = TF; if (!G.m && wideV()) { const [u, n] = span(t); return Math.min(34, Math.max((NZ + SZ) / (u + n), WX * .49 / f / a * (Math.cos(t) - f * Math.sin(t)) / Math.cos(t))); } if (G.m) return Math.min(21, RG * 1.13 / Math.sin(Math.atan(f * Math.min(1 - topP / vh, a))) - RG); return Math.min(34, Math.max((WX + .8) / 2 / f / a, (DZ + .4) / 2 / f) * 1.17); };
 let CLo = 0, CS = 0, CC = 1; // 注視點經度、緯度正弦與餘弦
 const CIV = [[.9, 100], [1.8, 200], [3.5, 500], [99, 1000]]; const place = () => { if (dk === 'topo') { const c = CIV.find(q => V.d < q[0])[1]; if (U.civ.value !== c) { U.civ.value = c; const e = $('civ'); if (e) e.textContent = c + ' 公尺'; } } const bt = G.t > .05 ? '俯視' : '立體視角'; if ($('b3d').textContent !== bt) $('b3d').textContent = bt;
+  U.gr.value = NM.grid ? V.d > 9 ? 30 : V.d > 5 ? 15 : V.d > 3 ? 10 : V.d > 1.4 ? 5 : 2 : 0; $('rose').setAttribute('transform', `rotate(${(V.a / RAD).toFixed(1)} 32 32)`);
   const m = V.m, near = .25 + .75 * V.d / 13; U.ex.value = +$('ex').value * Math.min(1, near + (V.e - near) * V.b); U.br.value = V.b; detail();
   const [lo, la] = toLL(V.x, V.z); CLo = lo * RAD; CS = Math.sin(la * RAD); CC = Math.cos(la * RAD); U.gm.value = m; U.cc.value.set(CLo, CS, CC); U.org.value.set(V.x, V.z);
   for (const c of caps) c.visible = m > .97; air.visible = m > .02; air.position.set(V.x, -RG, V.z); for (const f of frameParts) f.visible = m < .02; scene.background.copy(BG0).lerp(BG1, m);
@@ -274,20 +277,20 @@ const move = o => { Object.assign(G, o); if (G.m && 'x' in o) { while (G.x - V.x
 // 面板位置：記錄離最近邊緣的距離，改變視窗大小或開啟資料面板時仍留在畫面內
 const store = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || '{}'); localStorage.setItem(k, JSON.stringify(v)); } catch { return {}; } };
 const POS = store('pos'), FS = Object.assign({m: 100, p: 100}, store('fs'));
-const placeUI = () => { for (const id of ['top', 'ctl', 'pad']) { const e = $(id), s = e.style, p = POS[id]; s.left = s.right = s.top = s.bottom = s.maxHeight = ''; if (id === 'top') e.classList.toggle('up', !!p?.b && vw > 760); if (!p || vw <= 760) continue;
+const placeUI = () => { for (const id of ['top', 'ctl', 'pad', 'geo']) { const e = $(id), s = e.style, p = POS[id]; s.left = s.right = s.top = s.bottom = s.maxHeight = ''; if (id === 'top') e.classList.toggle('up', !!p?.b && vw > 760); if (!p || vw <= 760) continue;
   const W = vw - side, y = Math.max(0, Math.min(p.y, vh - (id === 'ctl' ? 150 : e.offsetHeight))); s.left = '0px'; s.right = 'auto'; const w = e.offsetWidth; s.left = Math.max(0, Math.min(p.r ? W - w - p.x : p.x, W - w)) + 'px'; s[p.b ? 'bottom' : 'top'] = y + 'px'; s[p.b ? 'top' : 'bottom'] = 'auto'; if (id === 'ctl') s.maxHeight = vh - y - 6 + 'px'; } };
 const relay = () => { const h = atHome(); size(); if (h) { goHome(); lastS = snap(); } };
 const putAt = (id, x, y) => { const e = $(id), w = e.offsetWidth, h = e.offsetHeight, W = vw - side; x = Math.max(0, Math.min(x, W - w)); y = Math.max(0, Math.min(y, vh - h)); const r = x + w / 2 > W / 2, b = y + h / 2 > vh / 2; POS[id] = {r, b, x: r ? W - w - x : x, y: b ? vh - h - y : y}; };
-for (const g of [...document.querySelectorAll('.grip'), document.querySelector('.brand')]) { const id = g.dataset.p || 'top', e = $(id); let d = null; g.style.touchAction = 'none';
-  g.onpointerdown = v => { if (v.button || vw <= 760) return; const q = e.getBoundingClientRect(); d = {x: v.clientX - q.left, y: v.clientY - q.top, a: v.clientX, b: v.clientY, on: false}; g.setPointerCapture(v.pointerId); };
-  g.onpointermove = v => { if (!d || !d.on && Math.hypot(v.clientX - d.a, v.clientY - d.b) < 4) return; d.on = true; putAt(id, v.clientX - d.x, v.clientY - d.y); placeUI(); };
+for (const g of [...document.querySelectorAll('.grip'), document.querySelector('.brand'), $('comp'), $('ll')]) { const id = g.dataset.p || 'top', e = $(id); let d = null; g.style.touchAction = 'none';
+  g.onpointerdown = v => { delete g.dataset.mv; if (v.button || vw <= 760) return; const q = e.getBoundingClientRect(); d = {x: v.clientX - q.left, y: v.clientY - q.top, a: v.clientX, b: v.clientY, on: false}; g.setPointerCapture(v.pointerId); };
+  g.onpointermove = v => { if (!d || !d.on && Math.hypot(v.clientX - d.a, v.clientY - d.b) < 4) return; d.on = true; g.dataset.mv = 1; putAt(id, v.clientX - d.x, v.clientY - d.y); placeUI(); };
   g.onpointerup = g.onpointercancel = () => { if (d?.on) { store('pos', POS); relay(); } d = null; };
   g.ondblclick = () => { delete POS[id]; store('pos', POS); relay(); };
   g.onkeydown = v => { const k = {ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1]}[v.key]; if (!k) return; v.preventDefault(); v.stopPropagation(); const q = e.getBoundingClientRect(); putAt(id, q.left + k[0] * 20, q.top + k[1] * 20); store('pos', POS); relay(); }; }
 // 字體大小：地圖文字與面板文字分開調整
 for (const [id, k] of [['fm', 'm'], ['fp', 'p']]) { const e = $(id), set = () => { FS[k] = +e.value; $(id + 'v').value = FS[k] + '%'; if (k === 'p') document.documentElement.style.setProperty('--fs', FS.p / 100), document.body.classList.toggle('big', FS.p > 100); dirty = true; }; e.value = FS[k]; set(); e.oninput = () => { set(); store('fs', FS); if (k === 'p') relay(); }; e.ondblclick = () => { e.value = 100; e.oninput(); }; }
 const size = () => { vw = innerWidth; vh = innerHeight; const open = !panel.hidden, wide = vw > 760; side = open && wide ? 420 : 0; lft = 0; document.body.classList.toggle('open', open); const low = open && !wide ? vh * .56 : 0;
-  const r = Math.min(devicePixelRatio, 2); R.setPixelRatio(r); R.setSize(vw, vh, false); cam.aspect = vw / vh; lowP = low; placeUI(); const tr = $('top').getBoundingClientRect(); topP = wide && tr.top < 60 ? tr.bottom : 0; lab.width = vw * r; lab.height = vh * r; ctx.setTransform(r, 0, 0, r, 0, 0); dirty = true; };
+  const r = Math.min(devicePixelRatio, 2); R.setPixelRatio(r); R.setSize(vw, vh, false); cam.aspect = vw / vh; lowP = low; placeUI(); const tr = $('top').getBoundingClientRect(); topP = wide && tr.top < 60 ? tr.bottom : 0; topL = tr.top < 60 ? tr.bottom : 0; document.documentElement.style.setProperty('--gt', (tr.top < 60 && (!wide || tr.right > vw - side - 130 * FS.p / 100) ? tr.bottom + 8 : 10) + 'px'); lab.width = vw * r; lab.height = vh * r; ctx.setTransform(r, 0, 0, r, 0, 0); dirty = true; };
 addEventListener('resize', () => { const h = atHome(); size(); if (h) { goHome(); lastS = snap(); } });
 
 // 點選：沿視線步進，與地形高度比較
@@ -379,7 +382,7 @@ $('peak').onchange = e => { const p = PEAKS[e.target.value]; if (!p) return; if 
 let hold = null; const ACT = {l: ['a', 1.1], r: ['a', -1.1], lo: ['t', .7], hi: ['t', -.7], in: ['d', -1], out: ['d', 1]};
 const act = (k, dt) => { const [p, v] = ACT[k]; if (p === 'd') G.d *= Math.exp(v * dt * 1.3); else G[p] += v * dt; clamp(); anim = true; dirty = true; };
 for (const b of document.querySelectorAll('#pad button[data-k]')) { b.onpointerdown = e => { b.setPointerCapture(e.pointerId); hold = b.dataset.k; act(hold, .12); }; b.onpointerup = b.onpointercancel = b.onlostpointercapture = () => hold = null; b.onclick = e => { if (!e.detail) act(b.dataset.k, .25); }; b.oncontextmenu = e => e.preventDefault(); }
-$('home').onclick = $('def').onclick = goHome; $('b3d').onclick = () => { const f = G.t > .05; if (!G.m && atHome()) { const t = f ? 0 : homeT(), d = homeD(t); return move({t, d, x: 0, z: homeZ(d, t)}); } move({t: f ? 0 : .85, a: f ? 0 : G.a}); };
+$('comp').onclick = () => { if ($('comp').dataset.mv) return; G.a = Math.atan2(Math.sin(G.a), Math.cos(G.a)); V.a = Math.atan2(Math.sin(V.a), Math.cos(V.a)); move({a: 0}); }; $('home').onclick = $('def').onclick = goHome; $('b3d').onclick = () => { const f = G.t > .05; if (!G.m && atHome()) { const t = f ? 0 : homeT(), d = homeD(t); return move({t, d, x: 0, z: homeZ(d, t)}); } move({t: f ? 0 : .85, a: f ? 0 : G.a}); };
 const ex = $('ex'), exf = () => { $('exv').value = (+ex.value).toFixed(1) + '×'; dirty = true; }; ex.oninput = exf; exf();
 
 // 主題著色
@@ -425,6 +428,16 @@ const nrm = new T.Vector3(), proj = (x, z, h = hAt(x, z)) => { vec.set(x, h, z);
 const MINE = window.MINES.map(m => ({n: m[0], c: m[1], g: m[2], p: toXZ(m[3], m[4]), s: null}));
 const mineAt = (x, y) => { let b = null, d = 10; if (dk === 'mine') for (const m of MINE) if (m.s) { const q = Math.hypot(m.s[0] - x, m.s[1] - y); if (q < d) { d = q; b = m; } } return b; };
 const dots = () => { const r = V.d > 9 ? 3 : V.d > 4 ? 4 : 5.5; ctx.lineWidth = V.d > 9 ? .8 : 1.4; ctx.strokeStyle = '#fff'; for (const m of MINE) { m.s = mk < 0 || mk === m.c ? proj(...m.p) : null; if (!m.s) continue; if (m.s[0] < -9 || m.s[1] < -9 || m.s[0] > vw + 9 || m.s[1] > vh + 9) { m.s = null; continue; } ctx.beginPath(); ctx.arc(...m.s, r, 0, 7); ctx.fillStyle = MG[m.c][1]; ctx.fill(); ctx.stroke(); } };
+const deg = (v, p, n) => Math.abs(v) + '°' + (v > 0 && Math.abs(v) < 180 ? p : v < 0 && v > -180 ? n : '');
+// 經緯度標示：平面放在上緣與右緣，地球儀放在中央經緯線上
+const grat = box => { const s = U.gr.value; if (!s) return; const W = vw - side, top = topL + 14, rt = W - 28, [lo, la] = toLL(V.x, V.z), F = .11 * FS.m, out = [], c0 = Math.round(lo / s) * s, a0 = Math.max(-60, Math.min(60, Math.round(la / s) * s)), nl = Math.min(180 / s, 16);
+  const nor = v => v > 180 ? v - 360 : v <= -180 ? v + 360 : v, ball = V.m > .5, seen = new Set(), R = V.d * 1.5 + 1, asp = Math.max(1, vw / vh);
+  for (let i = -nl; i <= nl; i++) { const k = nor(c0 + i * s); if (seen.has(k)) continue; seen.add(k); const t = deg(k, 'E', 'W'); if (ball) { const p = proj(...toXZ(k, a0), 0); if (p) out.push([t, p[0], p[1] + 10]); continue; }
+    const x = toXZ(k, 0)[0]; let b = null, q = null; for (let j = 0; j <= 80; j++) { const z = V.z - R + j * R / 40; if (Math.abs(z) > DZ / 2) { q = null; continue; } const p = proj(x, z, 0); if (p) for (const c of [p, q && (q[1] - top) * (p[1] - top) < 0 ? [q[0] + (p[0] - q[0]) * (top - q[1]) / (p[1] - q[1]), top] : null]) if (c && c[1] >= top && c[1] < vh - 10 && c[0] > 20 && c[0] < W - 50 && (!b || c[1] < b[1])) b = c; q = p; } if (b) out.push([t, b[0], b[1]]); }
+  for (let k = Math.ceil(Math.max(-80, la - s * 16) / s) * s; k <= Math.min(83, la + s * 16); k += s) { const t = deg(k, 'N', 'S'); if (ball) { const p = proj(...toXZ(c0, k), 0); if (p) out.push([t, p[0] + 20, p[1] - 8]); continue; }
+    const z = toXZ(0, k)[1]; let b = null, q = null; for (let j = 0; j <= 80; j++) { const x = V.x + (j / 40 - 1) * R * asp; if (Math.abs(x) > WX / 2) { q = null; continue; } const p = proj(x, z, 0); if (p) for (const c of [p, q && (q[0] - rt) * (p[0] - rt) < 0 ? [rt, q[1] + (p[1] - q[1]) * (rt - q[0]) / (p[0] - q[0])] : null]) if (c && c[0] <= rt && c[0] > 20 && c[1] > top + 14 && c[1] < vh - 10 && (!b || c[0] > b[0])) b = c; q = p; } if (b) out.push([t, b[0], b[1]]); }
+  ctx.font = `600 ${F}px ${FF}`; ctx.lineWidth = 3; for (const [t, x, y] of out) { const w = ctx.measureText(t).width / 2 + 2, h = F / 2 + 1; if (box.some(b => Math.abs(b[0] - x) < b[2] + w && Math.abs(b[1] - y) < b[3] + h)) continue; box.push([x, y, w, h]); ctx.strokeStyle = '#0a1c38d9'; ctx.strokeText(t, x, y); ctx.fillStyle = '#fff'; ctx.fillText(t, x, y); } };
+const readout = () => { if (!NM.grid) return; const h = hp && !P.size ? hit(...hp) : null, [lo, la] = h ? h.ll || toLL(h.x, h.z) : toLL(V.x, V.z), f = (v, p, n) => Math.abs(v).toFixed(2) + '°' + (v < 0 ? n : p), t = `${h ? '' : '中心 '}${f(la, 'N', 'S')} ${f(lo, 'E', 'W')}`; if ($('ll').textContent !== t) $('ll').textContent = t; };
 const labels = () => { ctx.clearRect(0, 0, vw, vh); if (dk === 'mine') dots(); const box = [], W = vw - side, ppu = vh / (2 * V.d * Math.tan(19 * Math.PI / 180)), pw = ppu * WX / IW;
   const put = (l, f, fill, halo, dx = 0) => { const p = proj(...l.p); if (!p || p[0] < -40 || p[0] > W + 40 || p[1] < 0 || p[1] > vh) return false; f = f.replace(/([\d.]+)px/, (_, n) => n * FS.m / 100 + 'px'); ctx.font = f; const w = ctx.measureText(l.n).width / 2 + 3, h = parseFloat(f.match(/([\d.]+)px/)[1]) / 2 + 2; const x = p[0] + (dx ? dx + w : 0), y = p[1];
     for (const b of box) if (Math.abs(b[0] - x) < b[2] + w && Math.abs(b[1] - y) < b[3] + h) return false; box.push([x, y, w, h]);
@@ -440,6 +453,7 @@ const labels = () => { ctx.clearRect(0, 0, vw, vh); if (dk === 'mine') dots(); c
   if (NM.riv) { const m = rmax() - 20, lim = V.d > 14 ? -1 : V.d > 7 ? 2 : V.d > 3.6 ? 5 : m; let c = 0; for (const l of RL) { if (l.s > lim || c > 60) break; const at = []; for (const q of l.pt) { const p = proj(...q); if (!p || p[0] < 30 || p[0] > W - 30 || p[1] < 70 || p[1] > vh - 20 || at.some(a => Math.hypot(a[0] - p[0], a[1] - p[1]) < 460)) continue; if (put({n: l.n, p: q}, `italic 600 12px ${FF}`, '#0b56a8', '#ffffffe6')) { at.push(p); c++; } if (at.length > 2) break; } } }
   if (NM.sea && V.d < 14) for (const l of SL) put(l, `italic 500 13px ${FF}`, '#eaf5ff', '#0b3f7acc');
   if (NM.city && V.d < 7) { const r = V.d < 1.6 ? 11 : V.d < 2.6 ? 7 : V.d < 4 ? 4 : 1; for (const l of TL) if (l.cap ? V.d < 5.5 : l.r <= r) put(l, `500 12px ${FF}`, '#191919', '#ffffffd9', 7); }
+  grat(box);
   if (ring) { const [lo, la, r] = ring, q = r / 6371, s = Math.sin(la * RAD), c = Math.cos(la * RAD); ctx.beginPath(); let on = false; for (let i = 0; i <= 72; i++) { const b = i * 5 * RAD, y = Math.asin(s * Math.cos(q) + c * Math.sin(q) * Math.cos(b)), x = lo * RAD + Math.atan2(Math.sin(b) * Math.sin(q) * c, Math.cos(q) - s * Math.sin(y)), p = proj(...toXZ(x / RAD, y / RAD)); if (!p) { on = false; continue; } on ? ctx.lineTo(...p) : ctx.moveTo(...p); on = true; } ctx.lineWidth = 5; ctx.strokeStyle = '#ffffffcc'; ctx.stroke(); ctx.lineWidth = 2; ctx.strokeStyle = '#191919'; ctx.stroke(); }
   if (mz) mdraw();
   for (const a of new Set([riv, hr])) if (a) for (const o of [0, WX]) for (const v of RIVV) { if (v.a !== a) continue; const p = v.p; ctx.beginPath(); let on = false, X = 0, Y = 0; for (let i = 0; i < p.length; i += 2) { const x = p[i] + o; const q = x > -WX / 2 && x < WX / 2 ? proj(x, p[i + 1]) : null; if (!q || q[0] < -200 || q[0] > vw + 200 || q[1] < -200 || q[1] > vh + 200) { on = false; continue; } if (on && Math.hypot(q[0] - X, q[1] - Y) < 2) continue; on ? ctx.lineTo(...q) : ctx.moveTo(...q); on = true; [X, Y] = q; } ctx.lineWidth = 6; ctx.strokeStyle = '#ffffffb0'; ctx.stroke(); ctx.lineWidth = 3; ctx.strokeStyle = '#0a5fd0'; ctx.stroke(); }
@@ -452,8 +466,9 @@ let hr = 0; const hover = () => { hr = 0; if (mz) { const h = hp && !P.size ? hi
 let last = 0;
 const step = dt => { let go = false; if (hold) act(hold, dt); if (anim) { const k = 1 - Math.exp(-dt * 7); let e = 0; for (const i of ['x', 'z', 'd', 't', 'a', 'm', 'b', 'e']) { const q = G[i] - V[i]; V[i] += q * k; e += Math.abs(q); } if (e < .002) { Object.assign(V, G); anim = false; } wrap(); go = true; }
   const lg = liftGoal * Math.min(.15, .02 + V.d * .012, Math.sqrt(area[Math.max(0, U.sel.value)]) * .0016); if (Math.abs(U.lift.value - lg) > .0008) { U.lift.value += (lg - U.lift.value) * (still ? 1 : 1 - Math.exp(-dt * 9)); go = true; } return go; };
-const frame = now => { requestAnimationFrame(frame); const dt = Math.min(.05, (now - last) / 1000); last = now; if (step(dt) || dirty) { dirty = false; place(); hover(); R.render(scene, cam); labels(); } };
+const frame = now => { requestAnimationFrame(frame); const dt = Math.min(.05, (now - last) / 1000); last = now; if (step(dt) || dirty) { dirty = false; place(); hover(); readout(); R.render(scene, cam); labels(); } };
 gl.addEventListener('webglcontextrestored', () => dirty = true);
+if ((innerWidth <= 760 || innerHeight < 500) && !$('ctl').classList.contains('min')) $('fold').click(); // 手機先收合面板
 size(); Object.assign(V, {x: 0, z: .1, d: homeD(0) * (still ? 1 : 1.25), t: 0, a: 0, m: 0, b: 0}); Object.assign(G, V); goHome();
 // 返回上一步：畫面靜止後記錄視角、模式、圖層與資料面板
 const snap = () => ({g: {...G}, k: dk, th: key, r: ring, p: panel.hidden ? null : {id: Math.max(0, U.sel.value), x: pin?.x, z: pin?.z}});
